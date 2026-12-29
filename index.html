@@ -1,103 +1,311 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Dinner Drama — the sassy AI chef app that decides what's for dinner. Privacy Policy and Support." />
-  <meta name="robots" content="index, follow" />
-  <title>Dinner Drama — Privacy &amp; Support</title>
-  <style>
-    :root {
-      --ink: #26211d;
-      --muted: #6b625b;
-      --accent: #e25a3b;
-      --rule: #ece5dd;
-      --bg: #faf7f3;
-      --card: #ffffff;
-      --link: #c2461f;
-    }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-      line-height: 1.65;
-      font-size: 17px;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .wrap { max-width: 680px; margin: 0 auto; padding: 48px 22px; width: 100%; }
-    .brand {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 0 0 12px;
-    }
-    h1 {
-      font-size: 32px;
-      line-height: 1.2;
-      margin: 0 0 10px;
-      letter-spacing: -0.01em;
-    }
-    .lede { color: var(--muted); margin: 0 0 30px; }
-    .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-    .links a {
-      display: block;
-      background: var(--card);
-      border: 1px solid var(--rule);
-      border-radius: 12px;
-      padding: 18px 20px;
-      text-decoration: none;
-      color: var(--ink);
-      transition: border-color 0.15s ease;
-    }
-    .links a:hover { border-color: var(--accent); }
-    .links .title { font-weight: 700; font-size: 18px; color: var(--link); }
-    .links .desc { color: var(--muted); font-size: 15px; margin-top: 2px; }
-    footer {
-      margin-top: 36px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    footer a { color: var(--muted); }
-    @media (max-width: 480px) {
-      body { font-size: 16px; }
-      h1 { font-size: 27px; }
-      .wrap { padding: 36px 18px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dinner Drama: the bossy chef that picks your dinner</title>
+    <meta
+      name="description"
+      content="Say what kind of day you had and get one dinner, with the recipe to make it. For iPhone and Android."
+    />
+    <meta property="og:title" content="Dinner Drama" />
+    <meta property="og:description" content="I will not ask what you want. I will tell you." />
+    <meta property="og:image" content="https://breecurry.github.io/dinner-drama-legal/img/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#d43f1a" />
+    <link rel="icon" href="favicon.png" />
+    <link rel="apple-touch-icon" href="img/icon.png" />
+    <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <nav class="wide">
+        <a class="logo" href="./"><img src="img/icon.png" alt="" width="40" height="40" />Dinner Drama</a>
+        <a href="support.html">Help</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
     <main>
-      <p class="brand">🍳 Dinner Drama</p>
-      <h1>Privacy &amp; Support</h1>
-      <p class="lede">Dinner Drama is the sassy AI chef app that finally settles "what's for dinner?" Use the links below for our privacy policy and support resources.</p>
-      <ul class="links">
-        <li>
-          <a href="./privacy.html">
-            <span class="title">Privacy Policy</span>
-            <span class="desc">How we handle your data, in plain English.</span>
-          </a>
-        </li>
-        <li>
-          <a href="./support.html">
-            <span class="title">Support &amp; FAQ</span>
-            <span class="desc">Credits, purchases, account deletion, referrals, and how to reach us.</span>
-          </a>
-        </li>
-      </ul>
-      <footer>
-        <p>Questions? Email <a href="mailto:support@duraventi.com">support@duraventi.com</a></p>
-      </footer>
+      <section class="hero">
+        <div class="wide">
+          <div>
+            <h1><span>I will not ask what you want.</span> <span>I will tell you.</span></h1>
+            <p class="what">
+              Dinner Drama is an app with a bossy AI chef in it. Say what kind of day you had. You get one dinner, and
+              the recipe to make it.
+            </p>
+            <fieldset class="moods">
+              <legend>Go on, what kind of day was it?</legend>
+              <div>
+                <label><input type="radio" name="mood" id="exhausted" checked />Exhausted</label>
+                <label><input type="radio" name="mood" id="broke" />Broke</label>
+                <label><input type="radio" name="mood" id="kids" />Picky kids</label>
+                <label><input type="radio" name="mood" id="date" />Date night</label>
+                <label><input type="radio" name="mood" id="healthy" />Healthy-ish</label>
+                <label><input type="radio" name="mood" id="cleanout" />Pantry cleanout</label>
+                <label><input type="radio" name="mood" id="fancy" />Fancy</label>
+                <label><input type="radio" name="mood" id="lazy" />Lazy</label>
+              </div>
+            </fieldset>
+          </div>
+
+          <article class="ticket" data-mood="exhausted">
+            <img src="img/food-linguine.webp" width="1140" height="762" alt="Shrimp linguine with lemon and parsley" />
+            <div>
+              <p>Tonight you're making</p>
+              <h2>Lemon Garlic Butter Shrimp Linguine</h2>
+              <p class="says">You said exhausted. I heard pasta.</p>
+              <p class="time">25 minutes, easy</p>
+            </div>
+          </article>
+          <article class="ticket" data-mood="broke">
+            <img src="img/food-chili.webp" loading="lazy" width="1140" height="762" alt="A bowl of turkey chili" />
+            <div>
+              <p>Tonight you're making</p>
+              <h2>Turkey Chili</h2>
+              <p class="says">Cheap, loud, and even better tomorrow.</p>
+              <p class="time">40 minutes, easy</p>
+            </div>
+          </article>
+          <article class="ticket" data-mood="kids">
+            <img
+              src="img/food-tacos.webp"
+              loading="lazy"
+              width="1140"
+              height="762"
+              alt="Chicken tacos with avocado crema"
+            />
+            <div>
+              <p>Tonight you're making</p>
+              <h2>Build-Your-Own Chicken Tacos</h2>
+              <p class="says">They build it, so they can't complain. In theory.</p>
+              <p class="time">30 minutes, easy</p>
+            </div>
+          </article>
+          <article class="ticket" data-mood="date">
+            <img
+              src="img/food-tuscan.webp"
+              loading="lazy"
+              width="1140"
+              height="762"
+              alt="Chicken in a creamy sauce with sun-dried tomatoes and spinach"
+            />
+            <div>
+              <p>Tonight you're making</p>
+              <h2>Creamy Tuscan Chicken</h2>
+              <p class="says">Light a candle. Say it was hard.</p>
+              <p class="time">35 minutes, easy</p>
+            </div>
+          </article>
+          <article class="ticket" data-mood="healthy">
+            <img
+              src="img/food-salmon.webp"
+              loading="lazy"
+              width="1140"
+              height="762"
+              alt="A rice bowl with glazed salmon"
+            />
+            <div>
+              <p>Tonight you're making</p>
+              <h2>Miso-Glazed Salmon Bowls</h2>
+              <p class="says">Tastes like you have your life together.</p>
+              <p class="time">25 minutes, easy</p>
+            </div>
+          </article>
+          <article class="ticket" data-mood="cleanout">
+            <img
+              src="img/food-omelette.webp"
+              loading="lazy"
+              width="1140"
+              height="762"
+              alt="A spinach and cheddar omelette"
+            />
+            <div>
+              <p>Tonight you're making</p>
+              <h2>Spinach Cheddar Omelette</h2>
+              <p class="says">You have eggs. You have a plan.</p>
+              <p class="time">10 minutes, easy</p>
+            </div>
+          </article>
+          <article class="ticket" data-mood="fancy">
+            <img src="img/food-gnocchi.webp" loading="lazy" width="1140" height="762" alt="Crispy gnocchi with sage" />
+            <div>
+              <p>Tonight you're making</p>
+              <h2>Crispy Gnocchi with Brown Butter and Sage</h2>
+              <p class="says">Two words: brown butter.</p>
+              <p class="time">20 minutes, easy</p>
+            </div>
+          </article>
+          <article class="ticket" data-mood="lazy">
+            <img
+              src="img/food-fajitas.webp"
+              loading="lazy"
+              width="1140"
+              height="762"
+              alt="Chicken fajitas on a sheet pan"
+            />
+            <div>
+              <p>Tonight you're making</p>
+              <h2>Sheet-Pan Chicken Fajitas</h2>
+              <p class="says">One pan. It does the work. You do the sitting.</p>
+              <p class="time">35 minutes, easy</p>
+            </div>
+          </article>
+
+          <div class="start">
+            <div class="get">
+              <a href="https://apps.apple.com/app/id6779438772">Get it for iPhone</a>
+              <a href="https://play.google.com/store/apps/details?id=com.dinnerdrama.app">Get it for Android</a>
+            </div>
+            <p class="small">Free to start, and no subscription.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- The prices are in shared/prices.ts in the app's code. Change them here too. -->
+      <section class="wide menu">
+        <h2>The menu</h2>
+        <p>
+          Prices are in credits. You start with free ones, there are 50 more every day, and a recipe you've unlocked
+          never costs you again.
+        </p>
+        <ul>
+          <li>
+            <input type="radio" name="dish" id="dish-decide" checked />
+            <label for="dish-decide"><span>Tonight's dinner, decided</span><span>50</span></label>
+            <div class="plate">
+              <p>
+                Pick a mood and how much chaos you can take. One dinner comes back. Not feeling it? Ask for another.
+              </p>
+              <img
+                src="img/verdict.webp"
+                width="720"
+                height="1412"
+                alt="The app says: tonight you're making shrimp linguine"
+              />
+            </div>
+          </li>
+          <li>
+            <input type="radio" name="dish" id="dish-recipe" />
+            <label for="dish-recipe"><span>The full recipe</span><span>200</span></label>
+            <div class="plate">
+              <p>Real amounts, steps you can follow half asleep, timers and nutrition. Yours to keep.</p>
+              <img
+                src="img/recipe.webp"
+                loading="lazy"
+                width="720"
+                height="1412"
+                alt="A recipe with its photo and allergens"
+              />
+            </div>
+          </li>
+          <li>
+            <input type="radio" name="dish" id="dish-week" />
+            <label for="dish-week"><span>A week of dinners</span><span>400</span></label>
+            <div class="plate">
+              <p>
+                Quick ones for weeknights, something nicer for the weekend. Swap any day you don't like the look of.
+              </p>
+              <img
+                src="img/week.webp"
+                loading="lazy"
+                width="720"
+                height="1412"
+                alt="A plan with a dinner for every day"
+              />
+            </div>
+          </li>
+          <li>
+            <input type="radio" name="dish" id="dish-couple" />
+            <label for="dish-couple"><span>Couple Mode</span><span>200</span></label>
+            <div class="plate">
+              <p>
+                You both vote on the same ten dinners, each on your own phone. The chef picks one you both said yes to.
+                Your other half joins for free.
+              </p>
+              <img src="img/couple.webp" loading="lazy" width="720" height="1412" alt="Voting yes or no on a dinner" />
+            </div>
+          </li>
+          <li>
+            <input type="radio" name="dish" id="dish-pantry" />
+            <label for="dish-pantry"><span>Pantry Mode</span><span>200</span></label>
+            <div class="plate">
+              <p>Type what's left in the kitchen, or show it your fridge for 50 more. It works with what you've got.</p>
+              <img src="img/fridge.webp" loading="lazy" width="720" height="1412" alt="Dinner ideas from leftovers" />
+            </div>
+          </li>
+          <li>
+            <input type="radio" name="dish" id="dish-list" />
+            <label for="dish-list"><span>The grocery list</span><span>100</span></label>
+            <div class="plate">
+              <p>Everything a recipe needs, sorted by aisle and ready to tick off.</p>
+              <img
+                src="img/grocery.webp"
+                loading="lazy"
+                width="720"
+                height="1412"
+                alt="A grocery list sorted by aisle"
+              />
+            </div>
+          </li>
+          <li>
+            <input type="radio" name="dish" id="dish-chat" />
+            <label for="dish-chat"><span>A word with the chef</span><span>75</span></label>
+            <div class="plate">
+              <p>Swaps, sides, what to do with half an onion. Ask, and brace yourself.</p>
+              <img
+                src="img/chat.webp"
+                loading="lazy"
+                width="720"
+                height="1412"
+                alt="The chef suggesting tacos in the chat"
+              />
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rules">
+        <div class="wide">
+          <h2>House rules</h2>
+          <dl>
+            <div>
+              <dt>Your allergies come first</dt>
+              <dd>
+                Say once what can't be on your plate, and the chef keeps it out. But the chef is AI, and AI can miss
+                things. Always read the labels.
+              </dd>
+            </div>
+            <div>
+              <dt>You pay for answers you get</dt>
+              <dd>If the chef burns one, it's on the house. Credit packs start at $0.99, and credits don't expire.</dd>
+            </div>
+            <div>
+              <dt>No ads, and nothing for sale but credits</dt>
+              <dd>There are no ads in the app, and we don't sell what we know about you.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
     </main>
-  </div>
-</body>
+
+    <footer class="end">
+      <div class="wide">
+        <h2>Hungry yet?</h2>
+        <div class="get">
+          <a href="https://apps.apple.com/app/id6779438772">Get it for iPhone</a>
+          <a href="https://play.google.com/store/apps/details?id=com.dinnerdrama.app">Get it for Android</a>
+        </div>
+        <ul>
+          <li><a href="support.html">Help</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="delete-account.html">Delete your account</a></li>
+          <li><a href="mailto:info@dinnerdrama.com">info@dinnerdrama.com</a></li>
+        </ul>
+        <p>The app's AI writes the recipes and makes the food photos, including the ones on this page.</p>
+      </div>
+    </footer>
+  </body>
 </html>

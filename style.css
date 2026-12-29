@@ -1,0 +1,435 @@
+@font-face {
+  font-family: Archivo;
+  src: url(archivo.woff2) format("woff2");
+  font-weight: 400 900;
+  font-stretch: 62% 100%;
+  font-display: swap;
+}
+
+:root {
+  --tomato: #d43f1a;
+  --tomato-deep: #b23110;
+  --butter: #ffd400;
+  --ink: #1a1a1a;
+  --soft: #55595f;
+  --line: #dcdcdc;
+  --edge: clamp(20px, 5vw, 56px);
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font:
+    400 1.125rem/1.6 Archivo,
+    system-ui,
+    sans-serif;
+}
+h1,
+h2 {
+  margin: 0;
+  font-weight: 900;
+  font-stretch: 70%;
+  line-height: 0.98;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.wide {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--edge);
+}
+
+/* The strip at the top of every page */
+.top {
+  color: #fff;
+  background: var(--tomato);
+}
+.top :focus-visible,
+.hero :focus-visible,
+.end :focus-visible {
+  outline-color: #fff;
+}
+.top nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-block: 18px;
+}
+.top nav a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.top nav a:hover {
+  text-decoration: underline;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  font-size: 1.35rem;
+}
+.top nav .logo {
+  font-weight: 900;
+  font-stretch: 80%;
+}
+.logo img {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+}
+
+/* The home page: the chef's promise, and a try of it */
+.hero {
+  color: #fff;
+  background: var(--tomato);
+}
+.hero .wide {
+  display: grid;
+  gap: 32px 64px;
+  padding-block: 28px 64px;
+}
+.hero h1 {
+  font-size: clamp(3.4rem, 15vw, 5.6rem);
+  line-height: 0.94;
+}
+.hero h1 span {
+  display: block;
+}
+.hero .what {
+  max-width: 34em;
+  margin-top: 22px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.moods {
+  margin: 30px 0 0;
+  padding: 0;
+  border: 0;
+}
+.moods legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-weight: 700;
+}
+.moods div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.moods label {
+  position: relative;
+  padding: 9px 16px;
+  border: 2px solid #fff;
+  border-radius: 99px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.moods label:hover {
+  background: var(--tomato-deep);
+}
+.moods label:has(:checked) {
+  color: var(--tomato-deep);
+  background: #fff;
+}
+.moods label:has(:focus-visible) {
+  outline: 3px solid var(--butter);
+  outline-offset: 2px;
+}
+input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.ticket {
+  display: none;
+  align-self: start;
+  color: var(--ink);
+  background: #fff;
+}
+.ticket img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.ticket div {
+  padding: 22px 24px 26px;
+}
+.ticket h2 {
+  margin: 2px 0 12px;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+}
+.ticket .says {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.ticket .time {
+  margin-top: 10px;
+  color: var(--soft);
+}
+.hero:has(#exhausted:checked) [data-mood="exhausted"],
+.hero:has(#broke:checked) [data-mood="broke"],
+.hero:has(#kids:checked) [data-mood="kids"],
+.hero:has(#date:checked) [data-mood="date"],
+.hero:has(#healthy:checked) [data-mood="healthy"],
+.hero:has(#cleanout:checked) [data-mood="cleanout"],
+.hero:has(#fancy:checked) [data-mood="fancy"],
+.hero:has(#lazy:checked) [data-mood="lazy"] {
+  display: block;
+}
+.small {
+  max-width: 34em;
+  margin-top: 14px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.get {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.get a {
+  padding: 15px 24px;
+  color: var(--ink);
+  background: var(--butter);
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.get a:hover {
+  background: #fff;
+}
+
+/* The menu: everything the app does, with its price, and the real screen beside it */
+.menu {
+  position: relative;
+  padding-block: 80px;
+}
+.menu > p {
+  max-width: 36em;
+  margin-top: 16px;
+}
+.menu ul {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.menu label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 13px 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.menu label::before {
+  order: 1;
+  flex: 1;
+  content: "";
+  border-bottom: 3px dotted #a3a3a3;
+}
+.menu label span:last-child {
+  order: 2;
+}
+.menu label:hover,
+.menu li:has(:checked) label {
+  color: var(--tomato);
+}
+.menu li:has(:focus-visible) label {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.plate {
+  display: none;
+  padding-bottom: 22px;
+}
+.menu li:has(:checked) .plate {
+  display: block;
+}
+.plate p {
+  max-width: 34em;
+  color: var(--soft);
+}
+.plate img {
+  width: min(100%, 320px);
+  margin: 20px auto 0;
+  border: 9px solid #141414;
+  border-radius: 40px;
+}
+
+.rules {
+  color: #fff;
+  background: var(--tomato);
+}
+.rules .wide {
+  padding-block: 72px;
+}
+.rules dl {
+  display: grid;
+  gap: 26px 56px;
+  margin: 30px 0 0;
+}
+.rules dt {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.rules dd {
+  margin: 8px 0 0;
+}
+
+/* The bottom of every page */
+.end {
+  color: #fff;
+  background: #141414;
+}
+.end .wide {
+  padding-block: 56px 48px;
+}
+.end ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.end .get {
+  margin: 24px 0 40px;
+}
+.end p {
+  margin-top: 20px;
+  color: #bdbdbd;
+  font-size: 0.95rem;
+}
+
+/* Pages of words: privacy, terms, support */
+.words {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px var(--edge) 88px;
+}
+.words h1 {
+  font-size: clamp(3rem, 9vw, 4.6rem);
+}
+.words h2 {
+  margin: 52px 0 12px;
+  font-size: 1.75rem;
+  font-stretch: 85%;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.words h3 {
+  margin: 28px 0 6px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.words p,
+.words ul,
+.words ol {
+  margin: 0 0 14px;
+}
+.words ul,
+.words ol {
+  padding-left: 1.25em;
+}
+.words li {
+  margin-bottom: 8px;
+}
+.words .lead {
+  margin-top: 18px;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+.words .date {
+  margin-top: 14px;
+  color: var(--soft);
+}
+.words .careful {
+  margin: 22px 0;
+  padding: 20px 24px;
+  border-left: 8px solid var(--tomato);
+  background: #fdeee9;
+}
+.words .careful h3 {
+  margin-top: 0;
+}
+.words .careful p:last-child {
+  margin: 0;
+}
+.words table {
+  width: 100%;
+  margin: 8px 0 18px;
+  border-collapse: collapse;
+}
+.words th,
+.words td {
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+@media (min-width: 900px) {
+  .hero .wide {
+    grid-template-columns: 1.2fr 1fr;
+    padding-block: 40px 88px;
+  }
+  .hero h1 {
+    font-size: clamp(4.8rem, 8.4vw, 6.7rem);
+  }
+  .ticket {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 10px;
+  }
+  .menu {
+    min-height: 870px;
+  }
+  .menu > * {
+    max-width: calc(100% - 440px);
+  }
+  .menu .plate img {
+    position: absolute;
+    top: 80px;
+    right: var(--edge);
+    width: 360px;
+    margin: 0;
+  }
+  .rules dl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
